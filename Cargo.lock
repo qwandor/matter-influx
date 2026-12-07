@@ -1258,9 +1258,9 @@ dependencies = [
 
 [[package]]
 name = "matter-commissioning"
-version = "0.10.2"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "24c03575a31a55cb3562cefc49310526f3b2997ea3cea1407dbe47a0453b9a96"
+checksum = "515d0077a74a46b4ae05d23b6c01103d9f672c02b274384a617c59b147d2cf47"
 dependencies = [
  "base64",
  "bitflags",
@@ -1281,9 +1281,9 @@ dependencies = [
 
 [[package]]
 name = "matter-controller"
-version = "0.18.3"
+version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ded56c18ed464db6bcc43f984a10606c4b7763f2fa6aca32d786b2a5745b6a0f"
+checksum = "e8adabc387c0b202312c9fa12bf8323368046ee136441e4098a9a1a4144cff0e"
 dependencies = [
  "matter-bdx",
  "matter-cert",
@@ -1360,9 +1360,9 @@ dependencies = [
 
 [[package]]
 name = "matter-transport"
-version = "0.7.4"
+version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "567ba0e4f151c02f4987bb3e27ef7d47063776ccad8218b53608f372d2764c79"
+checksum = "33f0b776f736b8335aed5893179a455c95026eccba53a30296097a760292f767"
 dependencies = [
  "bitflags",
  "matter-codec",
@@ -1376,9 +1376,9 @@ dependencies = [
 
 [[package]]
 name = "mdns-sd"
-version = "0.21.4"
+version = "0.22.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1067efe2aadc6967f84c95977dca910e98f3edfd6403efc8fa8508d289ce012d"
+checksum = "ce8fbcff05ecc0559801370d5813fb22a1ea673631c8198b6d9eee45216303d1"
 dependencies = [
  "fastrand",
  "flume",
