@@ -6,7 +6,7 @@ mod matter;
 
 use crate::{
     config::Config,
-    controllers::{commission, index},
+    controllers::{commission, index, node},
     influxdb::poll_values,
 };
 use axum::{
@@ -83,6 +83,7 @@ async fn main() -> Result<(), Report> {
         .route("/", get(index::index))
         .route("/commission", get(commission::commission))
         .route("/commission", post(commission::submit))
+        .route("/node/{node_id}", get(node::node))
         .with_state(Arc::new(state));
     let listener = TcpListener::bind(&config.webserver_address).await?;
     info!("Listening on {}", config.webserver_address);

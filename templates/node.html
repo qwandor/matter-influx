@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Matter-influx: {{ node.node.label.as_ref().unwrap() }}</title>
+  </head>
+
+  <body>
+    <h1>{{ node.node.label.as_ref().unwrap() }}</h1>
+
+    <ul>
+      {% if let Some(error) = node.error %}
+      <li class="error">{{ error }}</li>
+      {% endif %} {% for info in node.info %}
+      <li>{{ info }}</li>
+      {% endfor %}
+    </ul>
+
+    <ul>
+      <li><a href="/">Home</a></li>
+    </ul>
+  </body>
+</html>

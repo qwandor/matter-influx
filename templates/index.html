@@ -12,7 +12,7 @@
     <ul>
       {% for node in nodes %}
       <li>
-        {{ node.node.node_id}}: {{ node.node.label.as_ref().unwrap() }}
+        <a href="/node/{{ node.node.node_id }}">{{ node.node.label.as_ref().unwrap() }}</a>
         <ul>
           {% if let Some(error) = node.error %}
           <li class="error">{{ error }}</li>
