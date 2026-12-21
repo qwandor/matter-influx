@@ -1,8 +1,9 @@
+use eyre::Report;
 use matter_clusters::r#gen::{
     carbon_dioxide_concentration_measurement, on_off, pm25_concentration_measurement, power_source,
     relative_humidity_measurement, temperature_measurement,
 };
-use matter_controller::{AttributePath, Node, ReadPath, Value};
+use matter_controller::{AttributePath, MatterController, Node, NodeInfo, ReadPath, Value};
 use std::{
     collections::HashMap,
     fmt::{self, Display, Formatter},
@@ -265,4 +266,40 @@ impl Display for MeasurementUnit {
     fn fmt(&self, f: &mut Formatter) -> fmt::Result {
         f.write_str(self.short())
     }
+}
+
+#[derive(Clone, Debug)]
+pub struct DeviceInfo {
+    pub node: NodeInfo,
+    pub error: Option<String>,
+    pub info: Vec<String>,
+}
+
+impl DeviceInfo {
+    pub async fn for_node(node: NodeInfo, matter_controller: &MatterController) -> Self {
+        match get_device_info(node.node_id, matter_controller).await {
+            Ok(info) => Self {
+                node,
+                error: None,
+                info,
+            },
+            Err(e) => Self {
+                node,
+                error: Some(e.to_string()),
+                info: Vec::new(),
+            },
+        }
+    }
+}
+
+async fn get_device_info(
+    node_id: u64,
+    matter_controller: &MatterController,
+) -> Result<Vec<String>, Report> {
+    let node = matter_controller.node(node_id);
+    Ok(read_all_known_clusters(&node)
+        .await?
+        .into_iter()
+        .map(|cluster_value| cluster_value.to_string())
+        .collect())
 }
