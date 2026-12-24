@@ -15,6 +15,22 @@
       {% endfor %}
     </ul>
 
+    <form method="post">
+      <label for="name">New name</label>
+      <input
+        name="name"
+        id="name"
+        type="text"
+        required="required"
+        value="{{ node.node.label.as_deref().unwrap_or_default() }}"
+      />
+      <input type="submit" value="Rename" />
+    </form>
+    <form method="post">
+      <input name="remove" type="hidden" value="true" />
+      <input type="submit" value="Remove" />
+    </form>
+
     <ul>
       <li><a href="/">Home</a></li>
     </ul>

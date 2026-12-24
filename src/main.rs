@@ -84,6 +84,7 @@ async fn main() -> Result<(), Report> {
         .route("/commission", get(commission::commission))
         .route("/commission", post(commission::submit))
         .route("/node/{node_id}", get(node::node))
+        .route("/node/{node_id}", post(node::submit))
         .with_state(Arc::new(state));
     let listener = TcpListener::bind(&config.webserver_address).await?;
     info!("Listening on {}", config.webserver_address);
